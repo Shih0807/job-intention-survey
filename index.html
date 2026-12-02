@@ -86,6 +86,13 @@
   .bar span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
   .error { color: var(--danger); margin-top: 10px; min-height: 1.2em; }
   .center { text-align: center; padding: 48px 20px; }
+  .en { display: block; color: var(--muted); font-size: 0.9em; font-weight: 400; margin-top: 2px; }
+  .zh { display: block; color: var(--muted); font-size: 0.95em; font-weight: 400; margin-top: 4px; }
+  .btn .en { color: inherit; opacity: 0.85; font-size: 0.85em; }
+  ul li { margin-bottom: 6px; }
+  .scale label { min-height: 88px; }
+  .scale label .t .en { margin-top: 1px; font-size: 0.95em; }
+  .scale input:checked + label .t .en { color: #fff; }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -95,38 +102,38 @@
   <!-- 1. 說明與同意頁 -->
   <section id="page-consent">
     <div class="card">
-      <h1>求職意願量表</h1>
-      <p>您好！這份問卷是統計課程小組期末報告的一部分，共 5 題，大約需要 2 分鐘。</p>
+      <h1>求職意願量表<span class="en" lang="en">Job Pursuit Intention Scale</span></h1>
+      <p>您好！這份問卷是統計課程小組期末報告的一部分，共 5 題，大約需要 2 分鐘。<span class="en" lang="en">Hello! This questionnaire is part of a group final project for a statistics course. It has 5 items and takes about 2 minutes.</span></p>
       <ul>
-        <li>本問卷採匿名作答，<strong>不會</strong>詢問或收集您的姓名、學號、Email、電話等個人資料。</li>
-        <li>系統只會記錄您的作答內容、作答時間，以及一組自動產生的匿名編號。</li>
-        <li>資料僅用於本課程報告的統計分析。</li>
-        <li>作答過程中您可以隨時關閉網頁停止作答，未送出的作答不會被記錄。</li>
+        <li>本問卷採匿名作答，<strong>不會</strong>詢問或收集您的姓名、學號、Email、電話等個人資料。<span class="en" lang="en">This questionnaire is anonymous. We will <strong>not</strong> ask for or collect your name, student ID, email, phone number, or other personal information.</span></li>
+        <li>系統只會記錄您的作答內容、作答時間，以及一組自動產生的匿名編號。<span class="en" lang="en">Only your answers, response times, and an automatically generated anonymous ID are recorded.</span></li>
+        <li>資料僅用於本課程報告的統計分析。<span class="en" lang="en">The data will be used only for statistical analysis in this course project.</span></li>
+        <li>作答過程中您可以隨時關閉網頁停止作答，未送出的作答不會被記錄。<span class="en" lang="en">You may close this page at any time to stop. Answers that are not submitted will not be recorded.</span></li>
       </ul>
-      <p>如果您了解以上說明並願意參加，請按「我同意，開始作答」。</p>
-      <button type="button" class="btn btn-primary" id="btn-agree">我同意，開始作答</button>
-      <button type="button" class="btn btn-secondary" id="btn-decline">我不同意</button>
-      <p class="muted" id="decline-msg" hidden style="margin-top:12px">您已選擇不參加，可以直接關閉此頁面。謝謝您！</p>
+      <p>如果您了解以上說明並願意參加，請按「我同意，開始作答」。<span class="en" lang="en">If you understand the above and agree to participate, please click "I agree, start".</span></p>
+      <button type="button" class="btn btn-primary" id="btn-agree">我同意，開始作答<span class="en" lang="en">I agree, start</span></button>
+      <button type="button" class="btn btn-secondary" id="btn-decline">我不同意<span class="en" lang="en">I do not agree</span></button>
+      <p class="muted" id="decline-msg" hidden style="margin-top:12px">您已選擇不參加，可以直接關閉此頁面。謝謝您！<span class="en" lang="en">You have chosen not to participate. You may close this page now. Thank you!</span></p>
     </div>
   </section>
 
   <!-- 2. 題目頁 -->
   <section id="page-survey" hidden>
     <div class="card instructions">
-      <p>You are interested in pursuing a position at Company A, an esteemed leader in the high-tech industry. This company specializes in delivering cutting-edge, self-assessment-driven, automated, and smart products and solutions to its customers. You believe that your skills, experience, and job expectations align perfectly with this company. The interview process will adhere to online interview guidelines.</p>
-      <p>Please read the company description provided above carefully. Based on your impressions of this company, indicate the extent to which you agree or disagree with each of the following statements.</p>
-      <p class="muted" style="margin:0">1 = 非常不同意　2 = 不同意　3 = 普通　4 = 同意　5 = 非常同意</p>
+      <p>You are interested in pursuing a position at Company A, an esteemed leader in the high-tech industry. This company specializes in delivering cutting-edge, self-assessment-driven, automated, and smart products and solutions to its customers. You believe that your skills, experience, and job expectations align perfectly with this company. The interview process will adhere to online interview guidelines.<span class="zh">您有意應徵 A 公司的職位。A 公司是高科技產業中備受推崇的領導企業，專門為客戶提供尖端、以自我評估為導向、自動化且智慧化的產品與解決方案。您認為自己的技能、經驗與工作期望都與這家公司非常契合。面試流程將依照線上面試規範進行。</span></p>
+      <p>Please read the company description provided above carefully. Based on your impressions of this company, indicate the extent to which you agree or disagree with each of the following statements.<span class="zh">請仔細閱讀上述公司介紹。根據您對這家公司的印象，針對以下每一個敘述，表示您同意或不同意的程度。</span></p>
+      <p class="muted" style="margin:0">1 = 非常不同意 Strongly disagree　2 = 不同意 Disagree　3 = 普通 Neutral　4 = 同意 Agree　5 = 非常同意 Strongly agree</p>
     </div>
 
     <div class="progress" aria-live="polite">
-      已作答 <span id="answered">0</span> / <span id="total-items">5</span> 題
+      已作答 Answered <span id="answered">0</span> / <span id="total-items">5</span> 題
       <div class="bar"><span id="bar-fill"></span></div>
     </div>
 
     <form id="survey-form" novalidate>
       <div id="items"></div>
       <div class="card">
-        <button type="submit" class="btn btn-primary" id="btn-submit" disabled>送出作答</button>
+        <button type="submit" class="btn btn-primary" id="btn-submit" disabled>送出作答 Submit</button>
         <p class="error" id="submit-error" role="alert"></p>
       </div>
     </form>
@@ -135,7 +142,7 @@
   <!-- 3. 結束頁 -->
   <section id="page-end" hidden>
     <div class="card center">
-      <h1 style="margin:0">感謝作答</h1>
+      <h1 style="margin:0">感謝作答<span class="en" lang="en">Thank you for your participation.</span></h1>
     </div>
   </section>
 
@@ -148,14 +155,29 @@
   // Google Apps Script 網頁應用程式網址（部署後填入）
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbyEgNq8cS8-ac24BKWWefgeeaoHBA2GFQpktqu4wz74mK8_79oZyGXvGT4Gs-utJCkgpw/exec';
 
+  // 題目：英文原文（不可更動）＋中文對照
   var ITEMS = [
-    'I would accept a job offer from this company.',
-    'I would make this company one of my first choices as an employer.',
-    'If this company invited me for a job interview, I would go.',
-    'I would exert a great deal of effort to work for this company.',
-    'I would recommend this company to a friend looking for a job.'
+    { en: 'I would accept a job offer from this company.',
+      zh: '我會接受這家公司的工作邀約。' },
+    { en: 'I would make this company one of my first choices as an employer.',
+      zh: '我會把這家公司列為求職時的首選之一。' },
+    { en: 'If this company invited me for a job interview, I would go.',
+      zh: '如果這家公司邀請我參加面試，我會前往。' },
+    { en: 'I would exert a great deal of effort to work for this company.',
+      zh: '我會付出很大的努力爭取到這家公司工作。' },
+    { en: 'I would recommend this company to a friend looking for a job.',
+      zh: '我會向正在找工作的朋友推薦這家公司。' }
   ];
-  var LABELS = ['非常不同意', '不同意', '普通', '同意', '非常同意'];
+  var LABELS = [
+    { zh: '非常不同意', en: 'Strongly disagree' },
+    { zh: '不同意', en: 'Disagree' },
+    { zh: '普通', en: 'Neutral' },
+    { zh: '同意', en: 'Agree' },
+    { zh: '非常同意', en: 'Strongly agree' }
+  ];
+  var TXT_SUBMIT = '送出作答 Submit';
+  var TXT_SENDING = '送出中… Submitting…';
+  var TXT_ERROR = '送出失敗，請確認網路連線後再按一次「送出作答」。 Submission failed. Please check your connection and click "Submit" again.';
 
   var startedAt = null;
   var submitting = false;
@@ -171,7 +193,7 @@
 
   // 產生題目
   var itemsBox = $('items');
-  ITEMS.forEach(function (text, i) {
+  ITEMS.forEach(function (item, i) {
     var q = 'q' + (i + 1);
     var card = document.createElement('div');
     card.className = 'card';
@@ -181,7 +203,14 @@
     num.className = 'num';
     num.textContent = (i + 1) + '.';
     lg.appendChild(num);
-    lg.appendChild(document.createTextNode(' ' + text));
+    var enText = document.createElement('span');
+    enText.lang = 'en';
+    enText.textContent = ' ' + item.en;
+    lg.appendChild(enText);
+    var zhText = document.createElement('span');
+    zhText.className = 'zh';
+    zhText.textContent = item.zh;
+    lg.appendChild(zhText);
     fs.appendChild(lg);
     var scale = document.createElement('div');
     scale.className = 'scale';
@@ -199,7 +228,12 @@
       n.textContent = v;
       var t = document.createElement('span');
       t.className = 't';
-      t.textContent = LABELS[v - 1];
+      t.textContent = LABELS[v - 1].zh;
+      var tEn = document.createElement('span');
+      tEn.className = 'en';
+      tEn.lang = 'en';
+      tEn.textContent = LABELS[v - 1].en;
+      t.appendChild(tEn);
       label.appendChild(n);
       label.appendChild(t);
       scale.appendChild(input);
@@ -250,7 +284,7 @@
     submitting = true;
     $('submit-error').textContent = '';
     $('btn-submit').disabled = true;
-    $('btn-submit').textContent = '送出中…';
+    $('btn-submit').textContent = TXT_SENDING;
 
     var payload = {
       started_at: startedAt,
@@ -273,8 +307,8 @@
       })
       .catch(function () {
         submitting = false;
-        $('btn-submit').textContent = '送出作答';
-        $('submit-error').textContent = '送出失敗，請確認網路連線後再按一次「送出作答」。';
+        $('btn-submit').textContent = TXT_SUBMIT;
+        $('submit-error').textContent = TXT_ERROR;
         updateProgress();
       });
   });
