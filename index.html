@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>求職意願量表</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --text: #1f2328;
+    --muted: #5b636e;
+    --line: #d9dde3;
+    --accent: #2f5fd0;
+    --accent-soft: #e8eefc;
+    --danger: #b42318;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 20px 16px 48px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 22px 20px;
+    margin-bottom: 16px;
+  }
+  h1 { font-size: 1.45rem; margin: 0 0 12px; }
+  h2 { font-size: 1.1rem; margin: 0 0 10px; }
+  p { margin: 0 0 12px; }
+  ul { margin: 0 0 12px; padding-left: 1.3em; }
+  .muted { color: var(--muted); font-size: 0.95rem; }
+  .instructions p { font-size: 0.98rem; }
+  .btn {
+    display: block;
+    width: 100%;
+    min-height: 52px;
+    border: 0;
+    border-radius: 10px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    font-family: inherit;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:disabled { background: #a9b6d6; cursor: not-allowed; }
+  .btn-secondary { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+  fieldset { border: 0; margin: 0; padding: 0; }
+  legend { font-weight: 600; margin-bottom: 12px; padding: 0; }
+  legend .num { color: var(--accent); margin-right: 4px; }
+  .scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .scale input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .scale label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 2px;
+    min-height: 72px;
+    padding: 8px 2px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    text-align: center;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .scale label .n { font-size: 1.2rem; font-weight: 700; }
+  .scale label .t { font-size: 0.72rem; line-height: 1.25; color: var(--muted); }
+  .scale input:checked + label { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .scale input:checked + label .t { color: #fff; }
+  .scale input:focus-visible + label { outline: 3px solid #9db4ee; outline-offset: 2px; }
+  .progress { position: sticky; top: 0; background: var(--bg); padding: 8px 0; z-index: 2; font-size: 0.95rem; color: var(--muted); }
+  .bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin-top: 4px; }
+  .bar span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+  .error { color: var(--danger); margin-top: 10px; min-height: 1.2em; }
+  .center { text-align: center; padding: 48px 20px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+
+  <!-- 1. 說明與同意頁 -->
+  <section id="page-consent">
+    <div class="card">
+      <h1>求職意願量表</h1>
+      <p>您好！這份問卷是統計課程小組期末報告的一部分，共 5 題，大約需要 2 分鐘。</p>
+      <ul>
+        <li>本問卷採匿名作答，<strong>不會</strong>詢問或收集您的姓名、學號、Email、電話等個人資料。</li>
+        <li>系統只會記錄您的作答內容、作答時間，以及一組自動產生的匿名編號。</li>
+        <li>資料僅用於本課程報告的統計分析。</li>
+        <li>作答過程中您可以隨時關閉網頁停止作答，未送出的作答不會被記錄。</li>
+      </ul>
+      <p>如果您了解以上說明並願意參加，請按「我同意，開始作答」。</p>
+      <button type="button" class="btn btn-primary" id="btn-agree">我同意，開始作答</button>
+      <button type="button" class="btn btn-secondary" id="btn-decline">我不同意</button>
+      <p class="muted" id="decline-msg" hidden style="margin-top:12px">您已選擇不參加，可以直接關閉此頁面。謝謝您！</p>
+    </div>
+  </section>
+
+  <!-- 2. 題目頁 -->
+  <section id="page-survey" hidden>
+    <div class="card instructions">
+      <p>You are interested in pursuing a position at Company A, an esteemed leader in the high-tech industry. This company specializes in delivering cutting-edge, self-assessment-driven, automated, and smart products and solutions to its customers. You believe that your skills, experience, and job expectations align perfectly with this company. The interview process will adhere to online interview guidelines.</p>
+      <p>Please read the company description provided above carefully. Based on your impressions of this company, indicate the extent to which you agree or disagree with each of the following statements.</p>
+      <p class="muted" style="margin:0">1 = 非常不同意　2 = 不同意　3 = 普通　4 = 同意　5 = 非常同意</p>
+    </div>
+
+    <div class="progress" aria-live="polite">
+      已作答 <span id="answered">0</span> / <span id="total-items">5</span> 題
+      <div class="bar"><span id="bar-fill"></span></div>
+    </div>
+
+    <form id="survey-form" novalidate>
+      <div id="items"></div>
+      <div class="card">
+        <button type="submit" class="btn btn-primary" id="btn-submit" disabled>送出作答</button>
+        <p class="error" id="submit-error" role="alert"></p>
+      </div>
+    </form>
+  </section>
+
+  <!-- 3. 結束頁 -->
+  <section id="page-end" hidden>
+    <div class="card center">
+      <h1 style="margin:0">感謝作答</h1>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  // Google Apps Script 網頁應用程式網址（部署後填入）
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbyx3VUFzq9464wU9gXVpXOkoc8m6ipUI58mSc6S_V9FkvAkb24CbAckB6qxqDQ9r6YK/exec';
+
+  var ITEMS = [
+    'I would accept a job offer from this company.',
+    'I would make this company one of my first choices as an employer.',
+    'If this company invited me for a job interview, I would go.',
+    'I would exert a great deal of effort to work for this company.',
+    'I would recommend this company to a friend looking for a job.'
+  ];
+  var LABELS = ['非常不同意', '不同意', '普通', '同意', '非常同意'];
+
+  var startedAt = null;
+  var submitting = false;
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  function show(id) {
+    ['page-consent', 'page-survey', 'page-end'].forEach(function (p) {
+      $(p).hidden = (p !== id);
+    });
+    window.scrollTo(0, 0);
+  }
+
+  // 產生題目
+  var itemsBox = $('items');
+  ITEMS.forEach(function (text, i) {
+    var q = 'q' + (i + 1);
+    var card = document.createElement('div');
+    card.className = 'card';
+    var fs = document.createElement('fieldset');
+    var lg = document.createElement('legend');
+    var num = document.createElement('span');
+    num.className = 'num';
+    num.textContent = (i + 1) + '.';
+    lg.appendChild(num);
+    lg.appendChild(document.createTextNode(' ' + text));
+    fs.appendChild(lg);
+    var scale = document.createElement('div');
+    scale.className = 'scale';
+    for (var v = 1; v <= 5; v++) {
+      var id = q + '_' + v;
+      var input = document.createElement('input');
+      input.type = 'radio';
+      input.name = q;
+      input.value = String(v);
+      input.id = id;
+      var label = document.createElement('label');
+      label.htmlFor = id;
+      var n = document.createElement('span');
+      n.className = 'n';
+      n.textContent = v;
+      var t = document.createElement('span');
+      t.className = 't';
+      t.textContent = LABELS[v - 1];
+      label.appendChild(n);
+      label.appendChild(t);
+      scale.appendChild(input);
+      scale.appendChild(label);
+    }
+    fs.appendChild(scale);
+    card.appendChild(fs);
+    itemsBox.appendChild(card);
+  });
+  $('total-items').textContent = ITEMS.length;
+
+  function collect() {
+    var out = {};
+    for (var i = 1; i <= ITEMS.length; i++) {
+      var checked = document.querySelector('input[name="q' + i + '"]:checked');
+      out['q' + i] = checked ? parseInt(checked.value, 10) : null;
+    }
+    return out;
+  }
+
+  function updateProgress() {
+    var a = collect();
+    var count = 0;
+    Object.keys(a).forEach(function (k) { if (a[k] !== null) count++; });
+    $('answered').textContent = count;
+    $('bar-fill').style.width = (count / ITEMS.length * 100) + '%';
+    $('btn-submit').disabled = submitting || count !== ITEMS.length;
+  }
+
+  $('survey-form').addEventListener('change', updateProgress);
+
+  $('btn-agree').addEventListener('click', function () {
+    startedAt = Date.now();
+    show('page-survey');
+  });
+
+  $('btn-decline').addEventListener('click', function () {
+    $('decline-msg').hidden = false;
+  });
+
+  $('survey-form').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (submitting) return;
+    var answers = collect();
+    for (var k in answers) {
+      if (answers[k] === null) return;
+    }
+    submitting = true;
+    $('submit-error').textContent = '';
+    $('btn-submit').disabled = true;
+    $('btn-submit').textContent = '送出中…';
+
+    var payload = {
+      started_at: startedAt,
+      submitted_at: Date.now(),
+      q1: answers.q1, q2: answers.q2, q3: answers.q3, q4: answers.q4, q5: answers.q5
+    };
+
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    })
+      .then(function (res) { return res.json(); })
+      .then(function (json) {
+        if (json && json.status === 'ok') {
+          show('page-end');
+        } else {
+          throw new Error('rejected');
+        }
+      })
+      .catch(function () {
+        submitting = false;
+        $('btn-submit').textContent = '送出作答';
+        $('submit-error').textContent = '送出失敗，請確認網路連線後再按一次「送出作答」。';
+        updateProgress();
+      });
+  });
+})();
+</script>
+</body>
+</html>
